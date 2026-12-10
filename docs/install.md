@@ -28,7 +28,7 @@ runtime verification.
 Download and review the script before running it:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fschrhunt/search/main/install.sh -o install-search.sh
+curl -fsSL https://get.fschrhunt.com/search/install.sh -o install-search.sh
 less install-search.sh
 sh install-search.sh
 export PATH="$HOME/.local/bin:$PATH"
@@ -55,7 +55,7 @@ the script and trust the release source before running downloaded code.
 In PowerShell, download and inspect the installer before running it:
 
 ```powershell
-Invoke-WebRequest https://raw.githubusercontent.com/fschrhunt/search/main/install.ps1 -OutFile install-search.ps1
+Invoke-WebRequest https://get.fschrhunt.com/search/install.ps1 -OutFile install-search.ps1
 Get-Content ./install-search.ps1
 ./install-search.ps1
 ```
