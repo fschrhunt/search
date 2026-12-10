@@ -13,23 +13,23 @@ class Search < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/fschrhunt/search/releases/download/v0.3.0/search_v0.3.0_darwin_arm64.tar.gz"
-      sha256 "6498e532568be24eb878b4cd9d915bb0f726d3a43b55ce74a903fbb464561284"
+      url "https://github.com/fschrhunt/search/releases/download/v0.4.0/search_v0.4.0_darwin_arm64.tar.gz"
+      sha256 "80cfe6257a02a4ed3772b1e8502ab1b02b7218b4295586ee3d88811fd7d16177"
     end
     on_intel do
-      url "https://github.com/fschrhunt/search/releases/download/v0.3.0/search_v0.3.0_darwin_amd64.tar.gz"
-      sha256 "073bbf794b3c9037c328ed331ee4127d0069f602104180bc5b0994a35be98f67"
+      url "https://github.com/fschrhunt/search/releases/download/v0.4.0/search_v0.4.0_darwin_amd64.tar.gz"
+      sha256 "13ab5f32d36dfb797040c33708fe0237ad611a01b29df728ba4d09cca728de52"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/fschrhunt/search/releases/download/v0.3.0/search_v0.3.0_linux_arm64.tar.gz"
-      sha256 "3902a93f667dbda2a1ac44210d99c5c42d90cbca7703e0a78c105e5eb8c4952c"
+      url "https://github.com/fschrhunt/search/releases/download/v0.4.0/search_v0.4.0_linux_arm64.tar.gz"
+      sha256 "94f248511f8771f80720f214e72fda08d0228d666d813812cf3272f379a08e3d"
     end
     on_intel do
-      url "https://github.com/fschrhunt/search/releases/download/v0.3.0/search_v0.3.0_linux_amd64.tar.gz"
-      sha256 "70efb1b60ee26f70188a310a025ddc90a1ff2d82d39bf70dcff32540fe9ce374"
+      url "https://github.com/fschrhunt/search/releases/download/v0.4.0/search_v0.4.0_linux_amd64.tar.gz"
+      sha256 "05f4a60272a62d3cf9e6db716da12aeef5a01c1ac97825bf79f498a39e717f79"
     end
   end
 
@@ -44,6 +44,6 @@ class Search < Formula
   end
 
   test do
-    assert_equal "v0.3.0", shell_output("#{bin}/search version").strip
+    assert_equal "v0.4.0", shell_output("#{bin}/search version").strip
   end
 end
