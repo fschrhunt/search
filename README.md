@@ -57,6 +57,12 @@ sh install-search.sh
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
+To keep search current with [update](https://github.com/arocomputer/update), add its `.update` file:
+
+```sh
+curl -fsSL https://get.fschrhunt.com/search/search.update -o ~/.config/update/search.update
+```
+
 Search from your terminal—no server required:
 
 ```sh
