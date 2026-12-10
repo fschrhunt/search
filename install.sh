@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs search from its GitHub release: the archive for this computer, checked
 # against the release's checksums, into ~/.local/bin (or $SEARCH_INSTALL_DIR).
-# Run it again to update.
+# update keeps it current once installed (see below); running this again also updates.
 #
 #   curl -fsSL https://get.fschrhunt.com/search/install.sh | sh
 #   curl -fsSL https://get.fschrhunt.com/search/install.sh | sh -s -- --version v0.1.0
@@ -106,6 +106,19 @@ cp "$work/search" "$dir/.search.next"
 chmod 755 "$dir/.search.next"
 mv -f "$dir/.search.next" "$dir/search"
 echo "Installed $dir/search"
+
+# Hand future updates to update (github.com/arocomputer/update) when it's
+# installed: this release's search.update goes in update's folder, pointed at this
+# install. An existing file is the owner's and stays as it is.
+if command -v update >/dev/null 2>&1; then
+  if [ "$(id -u)" = 0 ]; then policies=/etc/update; else policies=${XDG_CONFIG_HOME:-$HOME/.config}/update; fi
+  if [ ! -e "$policies/search.update" ] && fetch "$releases/download/$version/search.update" "$work/search.update" 2>/dev/null; then
+    mkdir -p "$policies"
+    { cat "$work/search.update"; printf 'path %s/search\n' "$(cd "$dir" && pwd)"; } > "$policies/search.update"
+    chmod 644 "$policies/search.update"
+    echo "update keeps search current: $policies/search.update"
+  fi
+fi
 
 case ":$PATH:" in
   *":$dir:"*) ;;
