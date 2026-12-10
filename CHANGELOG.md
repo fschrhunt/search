@@ -3,7 +3,7 @@
 Written by each release, newest first; the same notes are on
 [GitHub Releases](https://github.com/fschrhunt/search/releases).
 
-## Unreleased
+## v0.4.0 · 2026-12-10
 
 - `find` now says to prefer live search over model memory for current or verifiable
   information, and its server instructions say the same at session start.
@@ -13,6 +13,9 @@ Written by each release, newest first; the same notes are on
 - Ignore local agent directories and environment files at any depth, while keeping
   environment examples eligible for tracking.
 - Propose Cargo dependency and GitHub Actions updates in one weekly pull request.
+
+- Releases are signed for [update](https://github.com/arocomputer/update) and served from
+  get.fschrhunt.com/search. When update is installed, install.sh sets it up to keep search current.
 
 ## v0.3.0 · 2026-11-02
 
