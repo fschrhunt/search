@@ -1,0 +1,9 @@
+// search.update: lets update (github.com/arocomputer/update) keep search current.
+// Install it once:
+//   curl -fsSL https://get.fschrhunt.com/search/search.update -o ~/.config/update/search.update
+// and run "update service install", or "update ~/.config/update/search.update" by hand.
+
+update search
+
+source https://get.fschrhunt.com/search/
+key ed25519:gXtfuq4pCwip+LXIrE7fQD5aXxgqf7q4ZmWolp+1Zfo=
