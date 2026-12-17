@@ -1,0 +1,24 @@
+{
+  "areas": {
+    "engines": {
+      "description": "Search engines and their adapters",
+      "paths": ["src/core/engines/**", "tests/engines/**"]
+    },
+    "reading": {
+      "description": "Fetching pages and turning them into clean text",
+      "paths": ["src/core/fetch/**", "src/core/crawl.rs", "src/client/**"]
+    },
+    "mcp": {
+      "description": "The MCP server",
+      "paths": ["src/mcp/**"]
+    },
+    "cli": {
+      "description": "Commands, settings and output",
+      "paths": ["src/cli/**", "src/core/config/**"]
+    }
+  },
+  "platforms": ["macOS", "Linux", "Windows"],
+  "paths": {
+    "security": ["src/cli/auth.rs", "src/core/fetch/guard.rs", "SECURITY.md"]
+  }
+}
