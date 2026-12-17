@@ -1,9 +1,9 @@
 #!/bin/sh
 # Writes search.rb, the Homebrew formula that installs a release's binary, from
-# the release's checksums.txt. The release workflow runs it after publishing;
-# search's repository is its own tap:
+# the release's checksums.txt. The release workflow runs it after publishing and
+# commits the result to Formula/search.rb in fschrhunt/homebrew-tap:
 #
-#   brew tap fschrhunt/search https://github.com/fschrhunt/search && brew install search
+#   brew install fschrhunt/tap/search
 #
 # usage: .github/release/formula.sh vX.Y.Z CHECKSUMS > search.rb
 set -eu

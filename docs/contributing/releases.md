@@ -35,9 +35,9 @@ pull request that brings the changelog to main. Merge it after CI passes.
    Builds target the root package with the default `cli` feature. Root `build.rs`
    stamps release identity; binary upgrades do not rewrite settings or private
    trust files.
-4. **formula**: regenerates `search.rb` (`.github/release/formula.sh`) for the release and
-   opens a release PR against main. Review and merge after required checks pass;
-   automation never merges the PR.
+4. **formula**: writes the release's formula (`.github/release/formula.sh`) and commits it
+   to `Formula/search.rb` in fschrhunt/homebrew-tap, while the release is the latest stable
+   one. The tap installs, tests and audits every formula on each change.
 5. **install**: a real installer run on all six native runners: `install.sh` for
    Linux/macOS, `install.ps1` for Windows, followed by version and package-store
    smoke checks.
@@ -66,23 +66,20 @@ Choose the platform and architecture matching the binary. On Windows, use
 - The [official installer](../install.md#the-installer): review `install.sh` from
   main (or `install.ps1` on Windows) before running it; it downloads the release
   and checks its checksum.
-- [Homebrew](../install.md#homebrew): from `search.rb` at the top of this
-  repository, which Homebrew reads as a tap.
+- [Homebrew](../install.md#homebrew): from `Formula/search.rb` in
+  [fschrhunt/homebrew-tap](https://github.com/fschrhunt/homebrew-tap).
 
 ## Repository settings after a transfer
 
-Repository URLs and the Homebrew tap are `fschrhunt/search`. Existing settings,
-`SEARCH_HOME`, installer overrides, and protocol names remain compatible. For an
-existing Homebrew installation, replace the old tap before upgrading:
-
-```sh
-brew untap --force arocomputer/search
-brew tap fschrhunt/search https://github.com/fschrhunt/search
-```
+Repository URLs are `fschrhunt/search`, and the Homebrew tap is `fschrhunt/tap`.
+Existing settings, `SEARCH_HOME`, installer overrides, and protocol names remain
+compatible. An existing Homebrew installation moves over as
+[Install](../install.md#homebrew) describes.
 
 Before releasing, the repository owner must check these settings:
 
-- Tag and formula jobs both declare the `release` environment.
+- Tag and formula jobs both declare the `release` environment, whose
+  `RELEASE_TOKEN` can push to this repository and to fschrhunt/homebrew-tap.
 - Check the `release` environment's approvals and deployment restrictions, and
   any external GitHub App installations or token repository selections after the
   ownership change. Keep existing app IDs and required-check integrations.
@@ -92,13 +89,9 @@ Before releasing, the repository owner must check these settings:
 These settings are managed outside Git; changing repository files does not
 configure them or grant credentials.
 
-### Formula retries and ownership
+### Formula updates
 
-Formula updates only target the latest published release on main. An unchanged
-formula creates no PR. Each release has a dedicated branch; a retry reuses only
-an open PR from the same author with one formula-only automation commit matching
-the expected content and file mode. Human edits and closed PRs require manual
-review and are never overwritten.
-If branch creation succeeds but PR creation fails, a retry opens the PR only
-after verifying the branch has one matching formula-only automation commit
-based on main.
+The formula job commits only for the latest published stable release, and checks
+again just before it pushes, so an older tag or a pre-release never replaces it.
+An unchanged formula commits nothing, so rerunning the job is safe. To change the
+formula, change `.github/release/formula.sh`; the next release brings it.
