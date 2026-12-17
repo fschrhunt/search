@@ -131,7 +131,6 @@ jobs:
           toolchain: 1.98.0-${{ matrix.triple }}
           targets: ${{ matrix.triple }}
           components: clippy, rustfmt
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
@@ -242,14 +241,13 @@ jobs:
           test -s notes.md
           gh release create "$TAG" dist/*.tar.gz dist/*.zip dist/checksums.txt search.release search.release.sig search.update --verify-tag --title "$TAG" --notes-file notes.md
 
-  # Propose the published formula through a release PR for normal review.
+  # Puts the release's formula in fschrhunt/homebrew-tap once it's published.
   formula:
     needs: release
     runs-on: ubuntu-latest
     environment: release
     permissions:
       contents: read
-      pull-requests: read
     concurrency:
       group: homebrew-formula
       cancel-in-progress: false
@@ -259,20 +257,24 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: false
-      - name: Point the Homebrew formula at the release
+      - name: Write the formula for the release
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
           git merge-base --is-ancestor "refs/tags/$TAG^{commit}^" origin/main
-          latest=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
-          test "$TAG" = "$latest" || { echo "Not the latest stable release; leaving the formula unchanged."; exit 0; }
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p checksums.txt -O "$RUNNER_TEMP/checksums.txt"
-          .github/release/formula.sh "$TAG" "$RUNNER_TEMP/checksums.txt" > search.rb
-          python3 .github/release/formula_pr.py
+          .github/release/formula.sh "$TAG" "$RUNNER_TEMP/checksums.txt" > "$RUNNER_TEMP/search.rb"
+      # Commits it to Formula/search.rb in fschrhunt/homebrew-tap while this is the latest
+      # stable release, so `brew upgrade` brings it.
+      - uses: arocomputer/actions/release/formula@602b09a319731ddc01ffd7ee0a4b16922ccd44c0 # main
+        with:
+          tag: ${{ github.ref_name }}
+          formula: ${{ runner.temp }}/search.rb
+          tap: fschrhunt/homebrew-tap
+          name: search
+          token: ${{ secrets.RELEASE_TOKEN }}
 
   install:
     needs: release

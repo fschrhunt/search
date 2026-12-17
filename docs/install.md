@@ -77,8 +77,17 @@ ACLs. `SEARCH_HOME` can select another absolute location.
 ## Homebrew
 
 ```sh
-brew tap fschrhunt/search https://github.com/fschrhunt/search
-brew install search
+brew install fschrhunt/tap/search
+```
+
+The formula lives in [fschrhunt/homebrew-tap](https://github.com/fschrhunt/homebrew-tap), and
+each release updates it, so `brew upgrade search` brings the latest. If you installed search from
+its own repository's tap before, `brew update` tells you it has moved. Move it over with:
+
+```sh
+brew uninstall search
+brew untap fschrhunt/search
+brew install fschrhunt/tap/search
 ```
 
 ## From source
