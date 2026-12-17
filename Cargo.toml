@@ -31,8 +31,8 @@ serde_path_to_error = "0.1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "io-util", "process"] }
 futures = "0.3"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream", "gzip"] }
-dom_smoothie = "0.19"
-dom_query = "0.29"
+dom_smoothie = "0.20"
+dom_query = "0.30"
 encoding_rs = "0.8"
 pdf-extract = "0.12"
 url = "2"
@@ -43,19 +43,19 @@ rustls-pemfile = "2"
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 rmcp = { version = "3", default-features = false, features = ["server", "macros", "transport-io", "transport-streamable-http-server"], optional = true }
 axum = { version = "0.8", optional = true }
-axum-server = { version = "0.8", features = ["tls-rustls-no-provider"], optional = true }
+axum-server = { version = "0.9", features = ["tls-rustls-no-provider"], optional = true }
 rcgen = { version = "0.14", optional = true }
 subtle = { version = "2", optional = true }
 fs2 = { version = "0.4", optional = true }
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_WindowsProgramming"] }
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_WindowsProgramming"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["net"] }
 
 [target.'cfg(windows)'.dev-dependencies]
-windows-sys = { version = "0.61", features = ["Win32_System_IO", "Win32_System_Ioctl", "Win32_System_SystemServices"] }
+windows-sys = { version = "0.101", features = ["Win32_System_IO", "Win32_System_Ioctl", "Win32_System_SystemServices"] }
 
 [[test]]
 name = "cli_fetch"
