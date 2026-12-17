@@ -78,9 +78,9 @@ compatible. An existing Homebrew installation moves over as
 
 Before releasing, the repository owner must check these settings:
 
-- Tag and formula jobs both declare the `release` environment, whose
+- Tag and formula jobs both declare the `Release` environment, whose
   `RELEASE_TOKEN` can push to this repository and to fschrhunt/homebrew-tap.
-- Check the `release` environment's approvals and deployment restrictions, and
+- Check the `Release` environment's approvals and deployment restrictions, and
   any external GitHub App installations or token repository selections after the
   ownership change. Keep existing app IDs and required-check integrations.
 - Enable private vulnerability reporting so the private advisory link in
