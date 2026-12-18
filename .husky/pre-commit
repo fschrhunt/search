@@ -6,3 +6,10 @@ if command -v gitleaks > /dev/null; then
 else
   echo "pre-commit: Gitleaks isn't installed, so staged changes weren't scanned for secrets." >&2
 fi
+
+# Stop leftover merge conflict markers in staged files.
+markers=$(git diff --cached --name-only --diff-filter=ACMR -z | xargs -0 -r git grep --cached -nE '^(<{7}|>{7})( |$)' -- || true)
+if [ -n "$markers" ]; then
+  printf '%s\npre-commit: resolve these merge conflict markers.\n' "$markers" >&2
+  exit 1
+fi
