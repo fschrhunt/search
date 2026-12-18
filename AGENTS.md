@@ -5,6 +5,7 @@ Instructions for an agent editing this repo.
 ## Build and check
 
 ```sh
+./x hooks          # once per clone: the pre-commit hook
 ./x build          # fast dev build
 ./x test           # the whole behavioral contract
 ./x check          # format, lint, tests, shell syntax, and the security-surface guard
