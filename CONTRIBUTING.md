@@ -10,6 +10,7 @@ adapter fixtures and the custom engine example. The shipped HTTP engines do
 not need Python at runtime.
 
 ```sh
+./x hooks     # once per clone: the pre-commit hook
 ./x build     # build the development binary
 ./x check     # what a pull request must pass
 ```

@@ -20,6 +20,7 @@ Usage: ./x COMMAND [args...]
   eval    score labeled retrieval (--packets for replay, --binary for live)
   serve   build and run paired HTTPS hosting
   stdio   build and run MCP over stdio
+  hooks   install the pre-commit hook (Husky), once per clone
   help    show this reference
 EOF
     exit "${1:-2}"
@@ -37,6 +38,10 @@ case "$command" in
         ;;
     build)
         cargo build --locked "$@"
+        ;;
+    hooks)
+        [ "$#" -eq 0 ] || usage >&2
+        npx --yes husky@9.1.7; printf 'Pre-commit hook installed (Husky).\n'
         ;;
     fmt)
         cargo fmt --all "$@"

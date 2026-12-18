@@ -268,7 +268,7 @@ jobs:
           .github/release/formula.sh "$TAG" "$RUNNER_TEMP/checksums.txt" > "$RUNNER_TEMP/search.rb"
       # Commits it to Formula/search.rb in fschrhunt/homebrew-tap while this is the latest
       # stable release, so `brew upgrade` brings it.
-      - uses: arocomputer/actions/release/formula@14ff3b4e8358b05582c0a540bcf21d06e5ce393f # v1.1.0
+      - uses: arocomputer/actions/release/formula@89588913026e6299859454010882bc015e1de012 # release/formula/v1.0.0
         with:
           tag: ${{ github.ref_name }}
           formula: ${{ runner.temp }}/search.rb
